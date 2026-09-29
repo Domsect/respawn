@@ -1,0 +1,10 @@
+node_modules/
+.next/
+.vercel/
+*.log
+.DS_Store
+tsconfig.tsbuildinfo
+# env files — NEVER commit real secrets
+.env
+.env*.local
+.env.production
