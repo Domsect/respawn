@@ -225,6 +225,10 @@ Thresholds as numbers, not adjectives.>
 > Assume worst case: code, database, and all third-party configs are gone.
 
 **Phase 0 — Prepare**
+- Compare the Snapshot commit above with the target release's commit in the release log.
+  If the Snapshot commit is missing or differs, look for a matching archived spec.
+  If you can't verify a match, stop before Phase 1. Don't guess from the file date.
+
 **Phase 1 — Data layer**
 **Phase 2 — Third parties**
 **Phase 3 — Application**
