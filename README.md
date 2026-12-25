@@ -42,10 +42,10 @@ It's not documentation in the "please read our wiki" sense. It's a *requirements
 Here's the skeleton. Steal it, adapt it, delete what doesn't apply. (Fourteen numbered sections plus §0 below; my live spec has since grown to fifteen — starters stay small, living documents grow.)
 
 ```markdown
-# <Project> — Respawn Spec
+# `<Project Name>` — Respawn Spec
 
-> Snapshot: <commit> (<date>) · Build: <status>
-> Runtime: <exact versions>
+> Snapshot: `<sha>` (`<date>`) · Build: `<status>`
+> Runtime: `<exact versions>`
 
 ## 0. How to read this
 ## 1. System overview & topology (ASCII diagram)
@@ -123,7 +123,7 @@ This isn't magic, and you should know what it doesn't do:
 Below is the full skeleton I start from for every project. Copy it, fill it in, and never think about the 3 AM scenario again — or rather, think about it once, write it down, and then sleep well.
 
 ```markdown
-# <Project Name> — Respawn Spec
+# `<Project Name>` — Respawn Spec
 
 > **Nature:** Complete implementation manifest for the current version.
 > Think: requirements checklist for provisioning a server.
@@ -132,9 +132,9 @@ Below is the full skeleton I start from for every project. Copy it, fill it in, 
 > **Maintenance rule:** Any change to pricing, ledger math, webhook
 > events, or schema MUST update the corresponding section same-session.
 >
-> - Snapshot: commit `<sha>` (<date>)
-> - Build: `<command>` <status>
-> - Runtime: <exact versions>
+> - Snapshot: commit `<sha>` (`<date>`)
+> - Build: `<command>` → `<status>`
+> - Runtime: `<exact versions>`
 
 ---
 
@@ -242,7 +242,7 @@ Thresholds as numbers, not adjectives.>
 
 ---
 
-*End. Last updated: <date>.*
+*End. Last updated: `<date>`.*
 ```
 
 ---
