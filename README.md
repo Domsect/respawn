@@ -76,6 +76,18 @@ A few notes on sections people get wrong:
 
 **§14 (acceptance matrix):** a numbered table of scenarios and expected outcomes. After any rebuild or migration, you run this top to bottom. It turns "I think it's working" into "I verified 30 specific behaviors."
 
+## Before you share a checkpoint
+
+Make a fresh local copy outside version control. Keep only the sections the recipient needs. Preserve the recovery steps and their order, not the private values. These examples are entirely synthetic:
+
+| Section | Before | Share instead |
+| --- | --- | --- |
+| §4 Environment | `MAIL_KEY=demo-only-key` | `MAIL_KEY` — sends receipts; retrieve from the password manager |
+| §7 Auth | `https://team-a.example.invalid/callback?code=demo-only-code` | `https://app.example.invalid/callback` |
+| §14 Acceptance | Refund order `demo-123` for `alex@example.invalid` | Refund `<order-id>` for `<test-user>` |
+
+Review the raw Markdown, including link targets, comments, logs and code blocks. Remove credentials, internal hosts and customer details everywhere they appear. Search again for the original values locally. Share only the reviewed file, not its history or attachments.
+
 ## The maintenance trick (the part everyone gets wrong)
 
 A disaster recovery doc that isn't maintained is worse than none at all — it's *confidently wrong instructions during a crisis*.
