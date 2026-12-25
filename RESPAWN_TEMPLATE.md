@@ -1,4 +1,4 @@
-# <Project Name> — Respawn Spec
+# `<Project Name>` — Respawn Spec
 
 > **Nature:** Complete implementation manifest for the current version.
 > Think: requirements checklist for provisioning a server.
@@ -7,9 +7,9 @@
 > **Maintenance rule:** Any change to pricing, ledger math, webhook
 > events, or schema MUST update the corresponding section same-session.
 >
-> - Snapshot: commit `<sha>` (<date>)
-> - Build: `<command>` → <status>
-> - Runtime: <exact versions, e.g. Node 20 / Python 3.12 / Postgres 15>
+> - Snapshot: commit `<sha>` (`<date>`)
+> - Build: `<command>` → `<status>`
+> - Runtime: `<exact versions>` (e.g. Node 20 / Python 3.12 / Postgres 15)
 
 ---
 
@@ -208,4 +208,4 @@ After any rebuild or migration, run top to bottom. Green or it didn't happen.>
 
 ---
 
-*End. Last updated: <date>. Snapshot: <version>.*
+*End. Last updated: `<date>`. Snapshot: `<version>`.*
