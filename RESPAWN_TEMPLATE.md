@@ -172,6 +172,9 @@ should not have to discover it again.>
 
 **Phase 0 — Prepare** (hours)
 - <Gather: this file, password manager, vendor account access.>
+- Compare the Snapshot commit above with the target release's commit in the release log.
+  If the Snapshot commit is missing or differs, look for a matching archived spec.
+  If you can't verify a match, stop before Phase 1. Don't guess from the file date.
 
 **Phase 1 — Data layer**
 - <Create database → run schema (§5) → verify tables/functions.>
