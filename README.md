@@ -102,6 +102,39 @@ Not "understand it." *Rebuild it.* End to end. Database, third-party configs, bi
 
 (I've never actually run this test with a human. One day I might. The AI version — feeding it to a fresh model instance and seeing what questions it asks — is a decent proxy and deeply humbling.)
 
+### Did you meet your recovery targets?
+
+Suppose checkout stops at 10:00 UTC and customers can place orders again at 10:24.
+You verify that the restored database contains all orders through 09:53 that day.
+Compare two intervals against limits you agreed on **before** the outage:
+
+- **Recovery time objective (RTO):** at most 30 minutes without checkout.
+  Count forward from the outage to working service: 10:24 − 10:00 = 24 minutes. **Met.**
+- **Recovery point objective (RPO):** at most 5 minutes of lost order history.
+  Look back from the outage to the last verified recovery point: 10:00 − 09:53 = 7 minutes. **Missed.**
+
+Those seven minutes are a potential loss window, not a count of lost orders.
+Compare payment receipts with restored orders to identify what's actually missing.
+Don't add the outage duration to that window.
+
+Check the math offline with `python3 -m doctest README.md`. Exactly at the limit counts as meeting it.
+
+```pycon
+>>> from datetime import datetime, timedelta
+>>> def utc(time):
+...     return datetime.fromisoformat("2026-01-01T" + time + "+00:00")
+>>> point, outage, restored = utc("09:53"), utc("10:00"), utc("10:24")
+>>> rto, rpo = timedelta(minutes=30), timedelta(minutes=5)
+>>> downtime, gap = restored - outage, outage - point
+>>> print(downtime, downtime <= rto)
+0:24:00 True
+>>> print(gap, gap <= rpo)
+0:07:00 False
+>>> utc("10:30") - outage <= rto and outage - utc("09:55") <= rpo
+True
+
+```
+
 ## Honest limitations
 
 This isn't magic, and you should know what it doesn't do:
