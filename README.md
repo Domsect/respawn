@@ -72,6 +72,8 @@ A few notes on sections people get wrong:
 
 **§12 (runbook):** start from the worst case — *everything* is gone — and work forward in phases: prepare → data layer → third parties → application → verification. Each step must be executable by someone who has never seen your system. If a step says "configure the thing," rewrite it until it says exactly which dashboard, which page, which field, which value.
 
+In Phase 0, [check free disk space before extraction](examples/restore_space.py). Budget for the expanded data and any staging and temporary copies that coexist, not just the compressed archive.
+
 **§13 (limitations):** be brutally honest here. "The webhook signature verification has never been tested end-to-end." "This table stores a secret in plaintext; encrypt on migration." Future-you will thank present-you. This section is also where you park every "we'll fix it later" so "later" actually happens.
 
 **§14 (acceptance matrix):** a numbered table of scenarios and expected outcomes. After any rebuild or migration, you run this top to bottom. It turns "I think it's working" into "I verified 30 specific behaviors."
