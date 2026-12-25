@@ -181,7 +181,7 @@ should not have to discover it again.>
   hosting project, DNS. Reference §4, §6, §11.2.>
 
 **Phase 3 — Application**
-- <Deploy → set env vars (§4) → smoke test.>
+- <Set build-time and runtime env vars (§4) → build and deploy → smoke test.>
 
 **Phase 4 — Verification**
 - <Run the full §14 matrix. Nothing ships until it's green.>
