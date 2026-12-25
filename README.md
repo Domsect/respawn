@@ -120,7 +120,7 @@ This isn't magic, and you should know what it doesn't do:
 
 ## The template
 
-Below is the full skeleton I start from for every project. Copy it, fill it in, and never think about the 3 AM scenario again — or rather, think about it once, write it down, and then sleep well.
+Copy the [full Respawn template](./RESPAWN_TEMPLATE.md) into your project for a sample topology diagram and prompts for writing your launch checklist. If you prefer a shorter starting point, copy the skeleton below.
 
 ```markdown
 # <Project Name> — Respawn Spec
