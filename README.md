@@ -230,6 +230,18 @@ Thresholds as numbers, not adjectives.>
 **Phase 3 — Application**
 **Phase 4 — Verification (run §14)**
 
+### Isolated rollback drill
+
+1. Use a disposable offline sandbox with synthetic data and stubbed services.
+   Abort before making changes if the target is uncertain or can reach production.
+2. Record the known-good build ID and the checksum of a read-only database
+   fixture. Run the candidate on a copy and insert a marker row to simulate a bad write.
+3. Stop writes and restore the known-good build and a fresh copy of the fixture
+   together. Restart the sandbox with background jobs paused.
+4. Verify the running build ID and restored data checksum against the baseline.
+   Confirm the marker is gone, then run §14 against the stubs.
+   Abort on any mismatch or failed check. Record the result and discard the sandbox.
+
 ## 13. Known limitations & TODOs
 
 <Brutal honesty. What's untested, what's duct-taped, what's next.>
