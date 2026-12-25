@@ -4,7 +4,8 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parent
-REFERENCE = re.compile(r"§(\d+(?:\.\d+)*)(?:[ \t]*[-–][ \t]*§?(\d+(?:\.\d+)*))?")
+NUMBER = r"(\d+(?:\.\d+)*)"
+REFERENCE = re.compile(rf"§[ \t]*{NUMBER}(?:[ \t]*[-–][ \t]*§?[ \t]*{NUMBER})?")
 
 
 def readme_template(readme):
@@ -50,6 +51,10 @@ class SectionReferences(unittest.TestCase):
     def test_forward_references_and_punctuation(self):
         spec = "§0, §1–2 (§2.1).\n## 0. Intro\n## 1. A\n## 2. B\n### 2.1 C"
         self.assertEqual(broken_references(spec), [])
+
+    def test_spaced_references(self):
+        spec = "## 1. A\n§ 1, § 15, § 1 – § 2"
+        self.assertEqual(broken_references(spec), ["§ 15", "§ 1 – § 2 missing §2"])
 
     def test_exact_targets(self):
         spec = "## 10. A\n### 10.1 B\n§1, §10.2, §10."
