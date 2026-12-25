@@ -9,7 +9,7 @@ REFERENCE = re.compile(r"§(\d+(?:\.\d+)*)(?:[ \t]*[-–][ \t]*§?(\d+(?:\.\d+)*
 
 def readme_template(readme):
     match = re.search(
-        r"^## The template$.*?^```markdown\n(.*?)^```$",
+        r"^## The template[ \t]*$.*?^ {0,3}```markdown[ \t]*\n(.*?)^ {0,3}```[ \t]*$",
         readme, re.MULTILINE | re.DOTALL,
     )
     if not match:
@@ -19,7 +19,7 @@ def readme_template(readme):
 
 def broken_references(spec):
     # Examples inside the standalone spec are not part of its outline.
-    prose = re.sub(r"^```[^\n]*\n.*?^```$", "", spec, flags=re.M | re.S)
+    prose = re.sub(r"^ {0,3}```[^\n]*\n.*?^ {0,3}```[ \t]*$", "", spec, flags=re.M | re.S)
     headings = set(re.findall(r"^## (\d+)\. ", prose, re.M))
     headings.update(re.findall(r"^### (\d+\.\d+) ", prose, re.M))
     errors = []
@@ -67,5 +67,9 @@ class SectionReferences(unittest.TestCase):
 
     def test_readme_outline_cannot_supply_targets(self):
         readme = ("```markdown\n## 1. Outline\n```\n## The template\n"
-                  "```markdown\nSee §1.\n```\n")
+                  "```markdown\nSee §1.\n```  \n")
         self.assertEqual(broken_references(readme_template(readme)), ["§1"])
+
+    def test_heading_between_examples(self):
+        spec = "§1\n```\nfoo\n```  \n## 1. A\n```\nbar\n```"
+        self.assertEqual(broken_references(spec), [])
