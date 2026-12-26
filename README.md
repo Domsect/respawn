@@ -68,6 +68,8 @@ A few notes on sections people get wrong:
 
 **§4 (env vars):** list every variable's *name and purpose*. Never values. The spec tells you *what* to fill in; your password manager tells you *what to fill in it with*. If a variable's purpose needs more than one sentence, that's a smell — simplify the variable.
 
+**§5 (database):** record the schema versions your target release accepts. Before restoring rows, compare the backup's schema version with that range. If it's outside the range, stop and find a compatible backup or release. Try the [offline restore example](examples/restore_schema.py) with `python3 -m doctest -v examples/restore_schema.py`.
+
 **§6 (billing):** this is the section most devs skip and most businesses die without. Prices, billing cycles, webhook event → system action mapping, ledger invariants ("refunds never touch X", "credits expire under condition Y"). If money moves through your system, the money rules are load-bearing documentation.
 
 **§12 (runbook):** start from the worst case — *everything* is gone — and work forward in phases: prepare → data layer → third parties → application → verification. Each step must be executable by someone who has never seen your system. If a step says "configure the thing," rewrite it until it says exactly which dashboard, which page, which field, which value.
