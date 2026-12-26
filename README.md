@@ -102,6 +102,8 @@ Not "understand it." *Rebuild it.* End to end. Database, third-party configs, bi
 
 (I've never actually run this test with a human. One day I might. The AI version — feeding it to a fresh model instance and seeing what questions it asks — is a decent proxy and deeply humbling.)
 
+To practice keeping people informed during a rebuild, try the [offline incident status drill](examples/incident-status.md).
+
 ## Honest limitations
 
 This isn't magic, and you should know what it doesn't do:
