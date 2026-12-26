@@ -24,4 +24,5 @@ to check both logs offline. Substitute your own minutes to score a run.
 []
 >>> missed([0, 30, 45])
 [15]
+
 ```
