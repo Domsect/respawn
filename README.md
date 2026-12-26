@@ -76,6 +76,17 @@ A few notes on sections people get wrong:
 
 **§14 (acceptance matrix):** a numbered table of scenarios and expected outcomes. After any rebuild or migration, you run this top to bottom. It turns "I think it's working" into "I verified 30 specific behaviors."
 
+### Changing shifts during recovery
+
+Keep one owner in the incident log. The outgoing owner stays responsible until the incoming engineer explicitly accepts the incident and repeats the next action.
+
+Example: the database is back, but sign-in hasn't been verified.
+
+| UTC | Incident | Speaker | Message | Owner after message | Next action |
+| --- | --- | --- | --- | --- | --- |
+| 07:58 | INC-42 | Maya | Lee, can you take over? | Maya | Test sign-in with a staging account |
+| 08:00 | INC-42 | Lee | Acknowledged. I own INC-42 now. | Lee | Test sign-in with a staging account |
+
 ## The maintenance trick (the part everyone gets wrong)
 
 A disaster recovery doc that isn't maintained is worse than none at all — it's *confidently wrong instructions during a crisis*.
