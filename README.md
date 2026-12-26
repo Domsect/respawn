@@ -76,6 +76,20 @@ A few notes on sections people get wrong:
 
 **§14 (acceptance matrix):** a numbered table of scenarios and expected outcomes. After any rebuild or migration, you run this top to bottom. It turns "I think it's working" into "I verified 30 specific behaviors."
 
+### Offline drill: verify a read-only recovery freeze
+
+Run `python3 -B -m doctest -v examples/read_only_drill.py` from the repo root.
+The [toy store](examples/read_only_drill.py) uses only memory and the Python
+standard library. Treat its seeded note as restored data.
+
+1. Write and read the note before freezing. This rules out a permanently broken write path.
+2. Freeze writes and read the same note. A total outage is not read-only mode.
+3. Try to create, replace and delete notes. Each attempt must raise the freeze error
+   and leave the full store unchanged. An error after a mutation is still a failure.
+
+Expect `Test passed.` Stop the drill on any mismatch. This verifies the simulation
+only, not a live service.
+
 ## The maintenance trick (the part everyone gets wrong)
 
 A disaster recovery doc that isn't maintained is worse than none at all — it's *confidently wrong instructions during a crisis*.
