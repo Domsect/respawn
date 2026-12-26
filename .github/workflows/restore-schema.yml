@@ -1,0 +1,18 @@
+name: Restore schema example
+on:
+  pull_request:
+    paths:
+      - examples/restore_schema.py
+      - .github/workflows/restore-schema.yml
+
+permissions:
+  contents: read
+
+jobs:
+  doctest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m doctest examples/restore_schema.py
