@@ -98,6 +98,15 @@ There's exactly one acceptance test for this file, and you should run it mentall
 
 > **Hand this file — and nothing else — to a competent engineer who has never seen your project. Could they rebuild it?**
 
+**Corrupt archive drill:** Before Phase 1, unpack the entire archived checkpoint
+and validate that it decodes as UTF-8 before replacing the working copy. If that
+fails, stop, keep the failed archive for diagnosis, and retry with a known-good
+snapshot. Successful decoding alone doesn't prove the instructions are complete.
+
+Run `python3 -m unittest -v test_checkpoint_restore` offline to practice with
+synthetic gzip snapshots. The drill checks that even a missing trailer after
+readable Markdown leaves the working copy untouched.
+
 Not "understand it." *Rebuild it.* End to end. Database, third-party configs, billing, auth, deployment. If the answer is "mostly, except they'd have to ask me about..." — every one of those exceptions is a bug in your spec. File it, fix it.
 
 (I've never actually run this test with a human. One day I might. The AI version — feeding it to a fresh model instance and seeing what questions it asks — is a decent proxy and deeply humbling.)
