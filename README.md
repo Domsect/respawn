@@ -92,6 +92,17 @@ And the real trick: **make updating it someone else's job.** I have a standing r
 
 A recent scar that sharpened this system: I once declared a UI fix "shipped" because the source code said so — then production testing proved me wrong. The root cause was structural, not a stale deploy: a conditionally rendered panel plus tab state initialized from `window.location.hash` *during render* meant the statically prerendered HTML never contained the anchor at all, and hash visits triggered a hydration mismatch instead of a clean tab switch. My spec had been describing the *source*; the *build artifact* was the truth. My acceptance check now greps the build output, not the repo. The lesson generalizes: your respawn point must describe the thing that actually ships, not the thing you think you wrote — and "the repo says so" is never the final verification.
 
+### Check that old respawn points survive
+
+Before automating snapshots, try a new version and then reuse an existing
+version number. The first should add a file, the second should fail, and
+neither should prune or change any earlier file. A file count alone won't
+catch a new snapshot replacing the oldest one.
+
+Run `python3 -B examples/checkpoint_retention.py` for an offline drill.
+It uses synthetic files in a temporary directory and simulates accidental
+pruning to check that the missing version is reported.
+
 ## The test
 
 There's exactly one acceptance test for this file, and you should run it mentally every quarter:
